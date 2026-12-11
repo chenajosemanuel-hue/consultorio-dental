@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consultorio dental</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f8f8;--surface:#fff;--ink:#12303a;--muted:#587079;--line:#d3e2e4;--brand:#1b7486;--on-brand:#fff;--tint:#e0f0f1;--warn:#9a5a00;--warn-bg:#fcefd6;--ok:#1b7248;--ok-bg:#dcf2e5;--bad:#a8362d;--bad-bg:#fae2df;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b20;--surface:#15272d;--ink:#e3f0f2;--muted:#93aab1;--line:#27404a;--brand:#4fb3c6;--on-brand:#06242b;--tint:#1b3640;--warn:#f0b45a;--warn-bg:#3a2d12;--ok:#6fd49b;--ok-bg:#12342370;--bad:#f19088;--bad-bg:#3d1c19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b20;--surface:#15272d;--ink:#e3f0f2;--muted:#93aab1;--line:#27404a;--brand:#4fb3c6;--on-brand:#06242b;--tint:#1b3640;--warn:#f0b45a;--warn-bg:#3a2d12;--ok:#6fd49b;--ok-bg:#12342370;--bad:#f19088;--bad-bg:#3d1c19;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:0}
+h1{font:700 1.35rem/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0 0 12px}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 .95rem Figtree,system-ui,sans-serif;padding:10px 14px;cursor:pointer}
+nav button[aria-current="page"]{color:var(--ink);border-bottom-color:var(--brand)}
+main{padding-top:22px;padding-bottom:48px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.btn{background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:.88rem}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.bar input[type=date],.bar input[type=search]{width:auto;flex:0 1 190px}
+.bar input[type=search]{flex:1 1 220px}
+.sp{flex:1}
+h2{font:700 1.6rem/1.2 "Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:14px 0 2px;text-transform:capitalize}
+.sub{color:var(--muted);margin:0 0 14px}
+ul.l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.l li{display:grid;grid-template-columns:84px 1fr auto;gap:6px 14px;align-items:center;padding:14px 0 14px 12px;border-bottom:1px solid var(--line);border-left:4px solid var(--brand)}
+ul.l li.p{grid-template-columns:1fr auto;border-left-color:var(--line)}
+li.st-pendiente{border-left-color:var(--warn)}li.st-atendida{border-left-color:var(--ok)}li.st-cancelada{border-left-color:var(--bad)}
+li.st-cancelada .info{opacity:.55;text-decoration:line-through}
+.hora{font:700 1.5rem/1 "Bricolage Grotesque",Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.hora small{display:block;font:500 .78rem Figtree,system-ui,sans-serif;color:var(--muted);margin-top:4px}
+.info strong{display:block}
+.info span{color:var(--muted);font-size:.92rem}
+.acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.acts select{width:auto;padding:4px 8px;font-size:.88rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;border-radius:6px;padding:1px 8px;margin:2px 6px 0 0;background:var(--bad-bg);color:var(--bad)}
+.tag.n{background:var(--tint);color:var(--ink)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:28px 18px;text-align:center;color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:0;width:min(520px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(8,26,32,.5)}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h3{font:700 1.2rem "Bricolage Grotesque",Figtree,system-ui,sans-serif;margin:0}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.msg{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:.9rem;display:none}
+.note{color:var(--muted);font-size:.82rem;margin-top:26px}
+@media (max-width:560px){ul.l li{grid-template-columns:64px 1fr}ul.l li .acts{grid-column:1/-1;justify-content:flex-start}.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><h1>Consultorio dental</h1>
+<nav aria-label="Secciones"><button data-v="agenda">Agenda</button><button data-v="pacientes">Pacientes</button></nav></div></header>
+<main class="wrap" id="app"></main>
+
+<dialog id="dp"><form id="fp">
+<h3 id="tp">Paciente</h3>
+<label>Nombre completo<input name="nombre" required></label>
+<div class="row2"><label>Teléfono<input name="tel" type="tel"></label><label>Fecha de nacimiento<input name="nac" type="date"></label></div>
+<label>Alergias<input name="alergias" placeholder="Ej.: penicilina, látex"></label>
+<label>Antecedentes médicos<textarea name="antec" rows="2"></textarea></label>
+<label>Notas<textarea name="notas" rows="2"></textarea></label>
+<div class="foot"><button class="btn" type="submit">Guardar paciente</button><button class="btn sec" type="button" data-close="dp">Cancelar</button><button class="btn danger" type="button" id="delp" hidden>Eliminar paciente</button></div>
+</form></dialog>
+
+<dialog id="dc"><form id="fc">
+<h3 id="tc">Cita</h3>
+<label>Paciente<select name="pid" required></select></label>
+<div class="row2"><label>Fecha<input name="fecha" type="date" required></label><label>Hora<input name="hora" type="time" required></label></div>
+<div class="row2"><label>Duración<select name="dur"><option>30</option><option>45</option><option selected>60</option><option>90</option></select></label>
+<label>Estado<select name="estado"><option value="pendiente">Pendiente</option><option value="confirmada">Confirmada</option><option value="atendida">Atendida</option><option value="cancelada">Cancelada</option></select></label></div>
+<label>Motivo<input name="motivo" placeholder="Ej.: limpieza, extracción, control"></label>
+<div class="msg" id="cmsg"></div>
+<div class="foot"><button class="btn" type="submit">Guardar cita</button><button class="btn sec" type="button" data-close="dc">Cancelar</button><button class="btn danger" type="button" id="delc" hidden>Eliminar cita</button></div>
+</form></dialog>
+
+<script>
+(function(){
+var KEY='dental:v1',db={pacientes:[],citas:[]},view='agenda',q='',editP=null,editC=null,forced=false;
+try{var s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function iso(d){return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+var day=iso(new Date());
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function pac(id){return db.pacientes.filter(function(p){return p.id===id})[0]}
+function edad(f){if(!f)return'';var b=new Date(f+'T12:00'),n=new Date(),a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a+' años'}
+function shift(n){var d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=iso(d);render()}
+var ESTADOS=['pendiente','confirmada','atendida','cancelada'];
+
+function agenda(){
+ var cs=db.citas.filter(function(c){return c.fecha===day}).sort(function(a,b){return a.hora.localeCompare(b.hora)});
+ var act=cs.filter(function(c){return c.estado!=='cancelada'}).length,pend=cs.filter(function(c){return c.estado==='pendiente'}).length;
+ var f=new Date(day+'T12:00').toLocaleDateString('es-DO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ var h='<div class="bar"><button class="btn sec sm" data-a="prev" aria-label="Día anterior">Anterior</button><input type="date" id="dd" value="'+day+'" aria-label="Fecha"><button class="btn sec sm" data-a="next" aria-label="Día siguiente">Siguiente</button><button class="btn sec sm" data-a="hoy">Hoy</button><span class="sp"></span><button class="btn" data-a="newc">Nueva cita</button></div>';
+ h+='<h2>'+esc(f)+'</h2><p class="sub">'+(cs.length?act+(act===1?' cita':' citas')+(pend?', '+pend+' por confirmar':''):'Sin citas este día')+'</p>';
+ if(!cs.length)return h+'<div class="empty">No hay citas este día. Agenda la primera con “Nueva cita”.</div>'+nota();
+ h+='<ul class="l">'+cs.map(function(c){var p=pac(c.pid)||{nombre:'Paciente eliminado'};
+  return '<li class="st-'+c.estado+'"><div class="hora">'+esc(c.hora)+'<small>'+c.dur+' min</small></div><div class="info"><strong>'+esc(p.nombre)+'</strong>'+(p.alergias?'<span class="tag">Alergias: '+esc(p.alergias)+'</span>':'')+'<span>'+esc(c.motivo||'Sin motivo indicado')+'</span></div><div class="acts"><select data-est="'+c.id+'" aria-label="Estado">'+ESTADOS.map(function(e){return '<option value="'+e+'"'+(e===c.estado?' selected':'')+'>'+e[0].toUpperCase()+e.slice(1)+'</option>'}).join('')+'</select><button class="btn sec sm" data-a="editc" data-id="'+c.id+'">Editar</button></div></li>'}).join('')+'</ul>'+nota();
+}
+function nota(){return '<p class="note">Los datos se guardan solo en este navegador. Para usarlo en varios equipos hace falta conectar una base de datos.</p>'}
+function lista(){
+ var t=q.trim().toLowerCase(),ps=db.pacientes.filter(function(p){return !t||(p.nombre+' '+(p.tel||'')).toLowerCase().indexOf(t)>-1}).sort(function(a,b){return a.nombre.localeCompare(b.nombre)});
+ if(!ps.length)return '<div class="empty">'+(db.pacientes.length?'Ningún paciente coincide con la búsqueda.':'Aún no hay pacientes. Registra el primero con “Nuevo paciente”.')+'</div>';
+ var hoy=iso(new Date());
+ return '<ul class="l">'+ps.map(function(p){
+  var prox=db.citas.filter(function(c){return c.pid===p.id&&c.fecha>=hoy&&c.estado!=='cancelada'&&c.estado!=='atendida'}).sort(function(a,b){return (a.fecha+a.hora).localeCompare(b.fecha+b.hora)})[0];
+  var n=db.citas.filter(function(c){return c.pid===p.id&&c.estado==='atendida'}).length;
+  return '<li class="p"><div class="info"><strong>'+esc(p.nombre)+'</strong><span>'+[edad(p.nac),p.tel].filter(Boolean).map(esc).join(' · ')+'</span><div>'+(p.alergias?'<span class="tag">Alergias: '+esc(p.alergias)+'</span>':'')+(prox?'<span class="tag n">Próxima cita: '+esc(prox.fecha)+' '+esc(prox.hora)+'</span>':'')+(n?'<span class="tag n">'+n+(n===1?' visita atendida':' visitas atendidas')+'</span>':'')+'</div></div><div class="acts"><button class="btn sec sm" data-a="citafor" data-id="'+p.id+'">Agendar cita</button><button class="btn sec sm" data-a="editp" data-id="'+p.id+'">Ver ficha</button></div></li>'}).join('')+'</ul>';
+}
+function pacientes(){return '<div class="bar"><input type="search" id="q" placeholder="Buscar por nombre o teléfono" value="'+esc(q)+'" aria-label="Buscar paciente"><button class="btn" data-a="newp">Nuevo paciente</button></div><div id="lista">'+lista()+'</div>'+nota()}
+function render(){
+ document.querySelectorAll('nav button').forEach(function(b){if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#app').innerHTML=view==='agenda'?agenda():pacientes();
+}
+
+function resetDel(b,t){b.textContent=t;b.dataset.sure=''}
+function openP(id){
+ editP=id||null;var p=id?pac(id):{},f=$('#fp');
+ $('#tp').textContent=id?'Ficha del paciente':'Nuevo paciente';
+ ['nombre','tel','nac','alergias','antec','notas'].forEach(function(k){f.elements[k].value=p[k]||''});
+ var d=$('#delp');d.hidden=!id;resetDel(d,'Eliminar paciente');$('#dp').showModal();
+}
+function openC(id,pid){
+ var f=$('#fc');editC=id||null;forced=false;$('#cmsg').style.display='none';
+ if(!db.pacientes.length){view='pacientes';render();openP();return}
+ f.elements.pid.innerHTML=db.pacientes.slice().sort(function(a,b){return a.nombre.localeCompare(b.nombre)}).map(function(p){return '<option value="'+p.id+'">'+esc(p.nombre)+'</option>'}).join('');
+ var c=id?db.citas.filter(function(x){return x.id===id})[0]:{pid:pid||db.pacientes[0].id,fecha:day,hora:'09:00',dur:60,estado:'pendiente',motivo:''};
+ ['pid','fecha','hora','dur','estado','motivo'].forEach(function(k){f.elements[k].value=c[k]});
+ $('#tc').textContent=id?'Editar cita':'Nueva cita';
+ var d=$('#delc');d.hidden=!id;resetDel(d,'Eliminar cita');$('#dc').showModal();
+}
+
+document.addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.v){view=t.dataset.v;render();return}
+ if(t.dataset.close){$('#'+t.dataset.close).close();return}
+ var a=t.dataset.a;
+ if(a==='prev')shift(-1);else if(a==='next')shift(1);else if(a==='hoy'){day=iso(new Date());render()}
+ else if(a==='newc')openC();else if(a==='editc')openC(t.dataset.id);
+ else if(a==='newp')openP();else if(a==='editp')openP(t.dataset.id);
+ else if(a==='citafor')openC(null,t.dataset.id);
+ else if(t.id==='delp'||t.id==='delc'){
+  if(!t.dataset.sure){t.dataset.sure='1';t.textContent=t.id==='delp'?'¿Seguro? Se borran también sus citas':'¿Seguro? Eliminar cita';return}
+  if(t.id==='delp'){db.pacientes=db.pacientes.filter(function(p){return p.id!==editP});db.citas=db.citas.filter(function(c){return c.pid!==editP});$('#dp').close()}
+  else{db.citas=db.citas.filter(function(c){return c.id!==editC});$('#dc').close()}
+  save();render();
+ }
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.id==='dd'&&t.value){day=t.value;render()}
+ if(t.dataset.est){db.citas.forEach(function(c){if(c.id===t.dataset.est)c.estado=t.value});save();render()}
+});
+document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;$('#lista').innerHTML=lista()}});
+
+$('#fp').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target,o={nombre:f.nombre.value.trim(),tel:f.tel.value.trim(),nac:f.nac.value,alergias:f.alergias.value.trim(),antec:f.antec.value.trim(),notas:f.notas.value.trim()};
+ if(!o.nombre)return;
+ if(editP){db.pacientes.forEach(function(p){if(p.id===editP)Object.assign(p,o)})}else{o.id=uid();db.pacientes.push(o)}
+ save();$('#dp').close();render();
+});
+$('#fc').addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target,o={pid:f.pid.value,fecha:f.fecha.value,hora:f.hora.value,dur:+f.dur.value,estado:f.estado.value,motivo:f.motivo.value.trim()};
+ var choque=o.estado!=='cancelada'&&db.citas.some(function(x){return x.id!==editC&&x.fecha===o.fecha&&x.hora===o.hora&&x.estado!=='cancelada'});
+ if(choque&&!forced){forced=true;var m=$('#cmsg');m.textContent='Ya hay una cita a esa hora. Cambia la hora o vuelve a pulsar “Guardar cita” para agendarla igual.';m.style.display='block';return}
+ if(editC){db.citas.forEach(function(c){if(c.id===editC)Object.assign(c,o)})}else{o.id=uid();db.citas.push(o)}
+ save();day=o.fecha;$('#dc').close();view='agenda';render();
+});
+$('#fc').addEventListener('input',function(){forced=false;$('#cmsg').style.display='none'});
+render();
+})();
+</script>
+</body>
+</html>
